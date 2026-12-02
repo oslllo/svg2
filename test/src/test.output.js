@@ -30,6 +30,11 @@ describe("output.js", () => {
         await svg.png().toFile(destination);
         assert.isTrue(fs.existsSync(destination), "failed to export image");
       });
+      it("can export (png) after a resize to non-integer dimensions", async () => {
+        var svg = Svg2(path.join(path2.svgs.index, "normal.svg"));
+        var buffer = await svg.svg.resize({ width: 100.5, height: 100.7 }).png().toBuffer();
+        assert.isTrue(Buffer.isBuffer(buffer) && buffer.length > 0, "failed to export image");
+      });
     });
   });
   describe("jpeg()", () => {
