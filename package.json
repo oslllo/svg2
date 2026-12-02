@@ -45,7 +45,6 @@
   "bugs": {
     "url": "https://github.com/oslllo/svg2/issues"
   },
-  "homepage": "https://docs.oslllo.com/svg2/master",
   "dependencies": {
     "@resvg/resvg-js": "^2.6.2",
     "domino": "^2.1.6",
