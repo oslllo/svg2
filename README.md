@@ -24,7 +24,7 @@ Accept a file path, SVG string, or Buffer; resize the SVG, choose a background, 
 
 ## Installation
 
-**Requires Node.js 22 or later.**
+**Requires Node.js 22.12 or later.**
 
 ```sh
 npm install oslllo-svg2
@@ -239,11 +239,13 @@ After editing an element directly, call `svg.update(element, true)` to synchroni
 
 ## Compatibility
 
-The current source upgrades Jimp from 0.22 to 2.2.2 and requires Node.js 22+. CI tests Node.js 22 and 24 on Linux, macOS, and Windows.
+The current source upgrades Jimp from 0.22 to 2.2.2 and requires Node.js 22.12+. CI tests Node.js 22 and 24 on Linux, macOS, and Windows.
 
 SVG2's chainable conversion methods and callback/Promise interfaces remain available. Code that directly uses the exposed `instance.jimp` module must account for Jimp's newer exports and Promise-based encoding methods. SVG2 does not require Potrace; applications such as SVG Fixer use it separately to trace rendered images back into SVG paths.
 
 ## Development
+
+The dependency overrides select patched `glob` and `minimatch` versions for the test tooling. Keep these overrides until upstream dependencies adopt the patched versions.
 
 ```sh
 npm ci
