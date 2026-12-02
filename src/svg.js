@@ -79,7 +79,8 @@ Svg.prototype = {
   png: async function (svg) {
     const opts = {
       font: {
-        loadSystemFonts: true, // It will be faster to disable loading system fonts.
+        // Loading system fonts is slow, so only do it when the SVG has text to render.
+        loadSystemFonts: /<text[\s>]/i.test(svg),
       },
     };
     const resvg = await renderAsync(svg, opts);
