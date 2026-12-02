@@ -5,6 +5,28 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [6.0.0](https://github.com/oslllo/svg2/compare/v5.0.0...v6.0.0) (2026-12-02)
+
+
+### ⚠ BREAKING CHANGES
+
+* resolve npm audit vulnerabilities in test tooling
+* requires Node 22 or later, as jimp 2 does.
+
+### Features
+
+* upgrade jimp to v2 ([7722c94](https://github.com/oslllo/svg2/commit/7722c94ff223978f29475e493449e06d6900c7b6))
+
+
+### Bug Fixes
+
+* resolve npm audit vulnerabilities in test tooling ([3feffd0](https://github.com/oslllo/svg2/commit/3feffd0bef46ace0066532431aa08c92a69b90aa))
+
+
+### Performance Improvements
+
+* only load system fonts for SVGs with text ([fe54d53](https://github.com/oslllo/svg2/commit/fe54d53c1da5353186955c162d39b5758d4efaa5))
+
 ## [5.0.0](https://github.com/oslllo/svg2/compare/v4.0.0...v5.0.0) (2025-12-22)
 
 
