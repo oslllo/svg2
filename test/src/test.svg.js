@@ -2,7 +2,7 @@
 
 const fs = require("fs");
 const path = require("path");
-const jimp = require("jimp");
+const { Jimp } = require("jimp");
 const Svg2 = require("../../src");
 const looksame = require("looks-same");
 const is = require("oslllo-validator");
@@ -133,7 +133,7 @@ describe("svg.js", () => {
           var name = "500x500-resized.png";
           var destination = path.resolve(path.join(path2.generated.index, name));
           await svg.resize(dimensions).png().toFile(destination);
-          var resized = await jimp.read(destination);
+          var resized = await Jimp.read(destination);
           var rb = resized.bitmap;
           assert.deepEqual({ width: rb.width, height: rb.height }, dimensions);
         });

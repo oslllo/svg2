@@ -1,7 +1,7 @@
 "use strict";
 
 const fs = require("fs");
-const jimp = require("jimp");
+const { Jimp } = require("jimp");
 const error = require("./error");
 const domino = require("domino");
 const is = require("oslllo-validator");
@@ -56,8 +56,8 @@ function toUri(options = {}, callback) {
 
   async function generateDataUri() {
     const buffer = await png;
-    var image = await jimp.read(buffer);
-    var uri = await image.getBase64Async(mime);
+    var image = await Jimp.read(buffer);
+    var uri = await image.getBase64(mime);
     if (base64) {
       uri = uri.replace(new RegExp(`^data:${mime};base64,`), "");
     }

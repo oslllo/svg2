@@ -1,6 +1,6 @@
 "use strict";
 
-const jimp = require("jimp");
+const { Jimp } = require("jimp");
 const is = require("oslllo-validator");
 const constants = require("./constants");
 
@@ -38,7 +38,7 @@ Processor.prototype = {
     i.svg
       .png(i.svg.html())
       .then(async (png) => {
-        png = await jimp.read(png);
+        png = await Jimp.read(png);
         /**
          * @ignore
          * @description - Because only pngs can be transparent
@@ -49,7 +49,7 @@ Processor.prototype = {
         }
         for (var format in formats) {
           if (formats[format] === i.output.format) {
-            png.getBuffer(formats[format], callback);
+            png.getBuffer(formats[format]).then((buffer) => callback(null, buffer), callback);
             break;
           }
         }
@@ -58,11 +58,15 @@ Processor.prototype = {
         callback(error);
       });
   },
-  blank: function (width = jimp.AUTO, height = jimp.AUTO, background) {
+  blank: function (width, height, background) {
     if (!background) {
       background = this.instance.options.get("background").color;
     }
-    return new jimp(width, height, background);
+    /**
+     * @ignore
+     * @description - Jimp 0.x truncated non-integer sizes; Jimp 2 throws on them.
+     */
+    return new Jimp({ width: Math.trunc(width), height: Math.trunc(height), color: background });
   },
   background: async function (image, dimensions) {
     var { width, height } = dimensions;
